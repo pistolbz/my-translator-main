@@ -301,8 +301,9 @@ object Updater {
                     }
                 } catch (error: Exception) {
                     try {
-                        if (session != null) {
-                            session.abandon()
+                        val activeSession = session
+                        if (activeSession != null) {
+                            activeSession.abandon()
                         } else if (sessionId != -1) {
                             appContext.packageManager.packageInstaller.abandonSession(sessionId)
                         }
