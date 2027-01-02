@@ -27,7 +27,13 @@ Khi tạo release mới trên GitHub:
 
 ## Build
 
-Cần JDK 17 và Android SDK (platform 36). Trong thư mục này:
+### Tự động qua GitHub Actions (không cần cài Android SDK)
+
+Push tag dạng `v1.1.2` (hoặc chạy thủ công workflow **Build & Release** trên GitHub) sẽ tự động chạy unit test, ký APK bằng release keystore trong GitHub Secrets và đính kèm `MyTranslator_vX.X.apk` (cùng `MyTranslator_vX.X.exe`) lên GitHub Release.
+
+### Build cục bộ
+
+Cần JDK 21 (hoặc 17) và Android SDK (platform 36). Trong thư mục này:
 
 ```bat
 build.bat
