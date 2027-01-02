@@ -1,43 +1,21 @@
 # My Translator
 
-App Windows chuyển giọng nói thành chữ và dịch theo thời gian thực bằng [Soniox](https://soniox.com).
+Ứng dụng chuyển giọng nói thành chữ và dịch theo thời gian thực bằng [Soniox](https://soniox.com), hỗ trợ **Windows** và **Android**.
 
-## Sử dụng
+## Cấu trúc project
 
-1. Chạy `MyTranslator.exe`.
-2. Bấm **API key** để nhập Soniox API key (lấy tại [console.soniox.com](https://console.soniox.com)). Key được lưu vào `%APPDATA%\MyTranslator\.env` (bản cũ lưu `.env` cạnh app sẽ được tự chuyển sang đây).
-3. Chọn nguồn âm thanh:
-   - **Micro**: micro mặc định của Windows.
-   - **Âm thanh máy tính**: mọi âm thanh đang phát ra loa mặc định.
-4. Chọn ngôn ngữ rồi bấm **Bắt đầu**:
-   - **Ngôn ngữ nói**: gợi ý để nhận dạng chính xác hơn. Soniox vẫn nhận ra lời nói bằng ngôn ngữ khác.
-   - **Dịch sang**: ngôn ngữ đích, hoặc **Không dịch** để chỉ chép lời. Chế độ **Anh ⇄ Việt** dịch hai chiều và tự nhận biết ngôn ngữ.
+| Thư mục | Nền tảng | Hướng dẫn |
+| --- | --- | --- |
+| `windows/` | Windows (Go + Wails, thuần Go) | [windows/README.md](windows/README.md) |
+| `android/` | Android (Kotlin native, Android 10+) | [android/README.md](android/README.md) |
 
-Soniox tính phí theo thời lượng stream và lượng chữ trả về, nên hãy bấm **Dừng** khi không dùng. Chọn **Không dịch** sẽ rẻ hơn.
+## Bắt đầu nhanh
 
-Mỗi phiên được lưu thành một file `.txt` trong thư mục `sessions/` cạnh app, ghi ngay sau từng đoạn. Nút **Mở thư mục lưu** mở thư mục này. Nút **Xoá** chỉ xoá trên màn hình, không ảnh hưởng file đã lưu.
+Cần có Soniox API key (lấy tại [console.soniox.com](https://console.soniox.com)).
 
-## Chạy từ source
+- **Windows**: xem [windows/README.md](windows/README.md) để chạy từ source hoặc build `MyTranslator.exe`.
+- **Android**: xem [android/README.md](android/README.md) để cài hoặc build APK.
 
-Cần Python 3.12+.
+## Giấy phép
 
-```bat
-pip install -r requirements.txt
-python app.py
-```
-
-## Build file exe
-
-```bat
-build.bat
-```
-
-## Cấu trúc
-
-| File | Vai trò |
-| --- | --- |
-| `app.py` | Giao diện và điều phối phiên chạy |
-| `audio.py` | Thu âm qua WASAPI (micro hoặc loopback) |
-| `soniox.py` | Kết nối WebSocket tới Soniox |
-| `transcript.py` | Đoạn hội thoại và file lưu mỗi phiên |
-| `android/` | Bản Android, xem [android/README.md](android/README.md) |
+Phát hành theo giấy phép trong [LICENSE](LICENSE).

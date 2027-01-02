@@ -15,14 +15,24 @@ Chép `MyTranslator.apk` sang điện thoại, mở file và cho phép cài từ
 
 App vẫn chạy khi tắt màn hình, hãy dừng bằng nút **Dừng** hoặc từ thông báo. Mỗi phiên được ghi vào `Download/MyTranslator` ngay sau từng đoạn.
 
+## Cập nhật từ GitHub Releases
+
+App tự kiểm tra bản mới trên `pistolbz/my-translator-main` tối đa mỗi 6 giờ khi mở app, và có nút **Cập nhật** ở góc trên để kiểm tra thủ công. Khi có release mới hơn `versionName` kèm file `.apk`, app sẽ tải trực tiếp và mở hộp thoại cài đặt của Android (cần cho phép cài ứng dụng từ nguồn này ở lần đầu).
+
+Khi tạo release mới trên GitHub:
+
+1. Tăng `versionName` (và `versionCode`) trong `app/build.gradle.kts`, khớp với tag của release (ví dụ `1.1.0` hoặc `v1.1.0`).
+2. Build bằng cùng keystore/debug key với bản đang cài để Android cho phép cập nhật đè.
+3. Đính kèm file `.apk` (nếu có nhiều APK, app ưu tiên file có chữ `release` trong tên).
+
 ## Build
 
 Cần JDK 17 và Android SDK (platform 36). Trong thư mục này:
 
 ```bat
-gradlew assembleRelease
+build.bat
 ```
 
-File ra ở `app/build/outputs/apk/release/`. Bản này ký bằng debug key trên máy build, nên muốn cập nhật đè lên bản cũ thì phải build trên cùng máy.
+(Hoặc `build.bat 1.1` để ghi đè tên phiên bản khi xuất file; script sẽ chạy `gradlew assembleRelease` và chép APK ra `..\releases\MyTranslator_v<version>.apk`.) Bản này ký bằng debug key trên máy build, nên muốn cập nhật đè lên bản cũ thì phải build trên cùng máy.
 
 Test client với Soniox thật: đặt biến môi trường `SONIOX_API_KEY` và `TEST_PCM` (file PCM 16 kHz mono) rồi chạy `gradlew testDebugUnitTest`.

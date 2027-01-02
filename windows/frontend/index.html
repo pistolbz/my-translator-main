@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Translator</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <img class="brand-logo" src="./logo.svg" alt="My Translator" width="26" height="26" />
+                <h1 class="title">My Translator</h1>
+            </div>
+            <div class="header-right">
+                <span class="status-wrap">
+                    <span id="statusDot" class="dot faint">●</span>
+                    <span id="statusText" class="status-text">Sẵn sàng</span>
+                </span>
+                <button id="updateBtn" class="btn ghost small" type="button">Cập nhật</button>
+                <button id="keyBtn" class="btn ghost small" type="button">API keys</button>
+            </div>
+        </header>
+
+        <div id="keyRow" class="key-row hidden">
+            <input id="keyInput" class="key-input" type="password" placeholder="Soniox API key" autocomplete="off" spellcheck="false" />
+            <input id="geminiKeyInput" class="key-input" type="password" placeholder="Gemini API key (dùng khi dịch bằng Gemini)" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="controls">
+            <div class="controls-left">
+                <div id="sourcePicker" class="segmented" role="group" aria-label="Nguồn âm thanh"></div>
+                <button id="startBtn" class="btn start" type="button">Bắt đầu</button>
+                <button id="clearBtn" class="btn ghost" type="button">Xoá</button>
+                <button id="sessionsBtn" class="btn ghost" type="button">Mở thư mục lưu</button>
+                <button id="errorLogBtn" class="btn ghost" type="button">Log lỗi</button>
+            </div>
+            <label class="switch-label">
+                <input id="topmostSwitch" type="checkbox" />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span>Luôn trên cùng</span>
+            </label>
+        </div>
+
+        <div class="languages">
+            <div class="lang-field">
+                <span>STT</span>
+                <div id="enginePicker" class="segmented compact" role="group" aria-label="Engine nhận dạng"></div>
+            </div>
+            <label class="lang-field">
+                <span>Ngôn ngữ nói</span>
+                <select id="sourceLang"></select>
+            </label>
+            <label class="lang-field">
+                <span>Dịch sang</span>
+                <select id="targetLang"></select>
+            </label>
+            <div class="lang-field">
+                <span>Dịch bằng</span>
+                <div id="translatorPicker" class="segmented compact" role="group" aria-label="Engine dịch"></div>
+            </div>
+        </div>
+
+        <main class="transcript-shell">
+            <div id="transcript" class="transcript">
+                <div id="hint" class="hint">Chọn nguồn âm thanh và ngôn ngữ rồi bấm Bắt đầu.</div>
+            </div>
+            <button id="jumpBtn" class="jump-btn hidden" type="button">↓ Mới nhất</button>
+        </main>
+    </div>
+
+    <div id="updateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal">
+            <h2 id="modalTitle">Có bản cập nhật mới</h2>
+            <p id="modalVersions" class="modal-meta"></p>
+            <pre id="modalNotes" class="modal-notes hidden"></pre>
+            <div class="modal-actions">
+                <button id="modalCloseBtn" class="btn ghost" type="button">Để sau</button>
+                <button id="modalGithubBtn" class="btn ghost hidden" type="button">GitHub</button>
+                <button id="modalDownloadBtn" class="btn start" type="button">Tải bản mới</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>

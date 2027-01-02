@@ -19,11 +19,20 @@
             android:id="@+id/status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="2"
             android:textColor="@color/muted"
             android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/update_button"
+            style="@style/GhostButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:text="Cập nhật" />
 
         <Button
             android:id="@+id/key_button"
